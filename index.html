@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Ano & 6 Meses Para Minha Dengosa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #07060d;
+  --bg-mid: #120c1f;
+  --bg-soft: #1c1430;
+  --gold: #ff6b9d;
+  --gold-light: #ffb3d1;
+  --gold-soft: #ffc2de;
+  --gold-gradient: linear-gradient(135deg, #e84a8a 0%, #ff6b9d 25%, #ffb3d1 50%, #ff6b9d 75%, #e84a8a 100%);
+  --text-light: #f5f3f0;
+  --text-muted: #a89fb0;
+  --text-dim: #6b6480;
+  --card-bg: rgba(255, 255, 255, 0.025);
+  --card-border: rgba(255, 107, 157, 0.18);
+  --card-border-hover: rgba(255, 107, 157, 0.45);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-light);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Camadas de fundo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(120, 80, 160, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(255, 107, 157, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, var(--bg-mid) 0%, var(--bg-deep) 70%);
+  z-index: -2;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Corações flutuantes */
+.hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: var(--gold);
+  opacity: 0;
+  font-size: 14px;
+  animation: floatUp linear infinite;
+  text-shadow: 0 0 8px rgba(255, 107, 157, 0.5);
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.35; }
+  100% { transform: translateY(-110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+/* Estrutura comum */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.2rem, 4vw, 3rem);
+}
+.section {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+  position: relative;
+  z-index: 1;
+}
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  color: var(--gold-soft);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto 3rem;
+}
+.divider::before, .divider::after {
+  content: '';
+  height: 1px;
+  width: clamp(40px, 12vw, 120px);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.divider .diamond {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(255, 107, 157, 0.6);
+}
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.2rem, 4vw, 3rem) clamp(4rem, 10vw, 6rem);
+  position: relative;
+}
+.hero-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(80vw, 700px);
+  height: min(80vw, 700px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero > *:not(.hero-glow) { position: relative; z-index: 1; }
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.6s forwards;
+}
+.hero-name .accent {
+  color: var(--gold-light);
+  text-shadow: 0 0 24px rgba(255, 179, 209, 0.25);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 15vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 1.4s ease 0.9s forwards;
+}
+.hero-title .line {
+  display: block;
+  line-height: 1;
+}
+.hero-title .num {
+  background: var(--gold-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+  display: inline-block;
+}
+.hero-title .word {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.42em;
+  color: var(--text-light);
+  letter-spacing: 0.02em;
+  margin-left: 0.25em;
+}
+.hero-title .amp-sep {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  font-size: 0.5em;
+  margin: 0.05em 0 0.1em;
+  text-shadow: 0 0 18px rgba(255, 107, 157, 0.4);
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  line-height: 1.55;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 1.2s forwards;
+}
+.hero-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.78rem, 2.2vw, 0.95rem);
+  color: var(--gold-soft);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: rgba(255, 107, 157, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  animation: fadeUp 1.2s ease 1.5s forwards;
+}
+.hero-date .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(1.35); }
+}
+
+/* CONTADOR */
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.counter-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: clamp(1.2rem, 3vw, 1.9rem) 0.5rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.counter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.55;
+}
+.counter-card:hover {
+  border-color: var(--card-border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(255, 107, 157, 0.1);
+}
+.counter-num {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 2.9rem);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.counter-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+}
+.total-days {
+  text-align: center;
+  margin-top: 3rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.total-days strong {
+  color: var(--gold-light);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.1em;
+  font-family: 'Playfair Display', serif;
+}
+
+/* MOTIVOS */
+.motivos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.7rem);
+}
+.motivo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3.5vw, 2.2rem);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.5s ease, background 0.5s ease, box-shadow 0.5s ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.motivo-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.motivo-card:hover {
+  border-color: var(--card-border-hover);
+  transform: translateY(-6px);
+  background: rgba(255, 107, 157, 0.04);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 107, 157, 0.08);
+}
+.motivo-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.07) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.motivo-card:hover::after { opacity: 1; }
+.motivo-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border-hover);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 1.1rem;
+  background: rgba(255, 107, 157, 0.05);
+}
+.motivo-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+  color: var(--text-light);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+.motivo-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* CARTA */
+.letter-wrap { max-width: 760px; margin: 0 auto; }
+.letter {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: clamp(2.2rem, 5vw, 3.5rem) clamp(1.6rem, 5vw, 3rem);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  text-align: center;
+}
+.letter::before, .letter::after {
+  content: '\201C';
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 9vw, 5rem);
+  color: var(--gold);
+  opacity: 0.22;
+  line-height: 1;
+  pointer-events: none;
+}
+.letter::before { top: 0.6rem; left: 1rem; }
+.letter::after  { content: '\201D'; bottom: -0.8rem; right: 1rem; }
+.letter-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.05rem, 2.8vw, 1.32rem);
+  line-height: 1.85;
+  color: var(--text-light);
+  font-weight: 400;
+}
+.letter-text p { margin-bottom: 1.3rem; }
+.letter-text p:last-child { margin-bottom: 0; }
+.letter-text em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.letter-sign {
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--card-border);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--gold-soft);
+}
+
+/* RODAPÉ */
+.footer {
+  text-align: center;
+  padding: clamp(3rem, 8vw, 5rem) 0 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.footer-heart {
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: heartbeat 1.6s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.22); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.22); }
+  70% { transform: scale(1); }
+}
+.finale-pre {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+.finale-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4.5vw, 2.4rem);
+  background: var(--gold-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  margin: 0.7rem 0 1.8rem;
+}
+
+.footer-date {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Responsivo */
+@media (max-width: 640px) {
+  .counter-grid { grid-template-columns: repeat(3, 1fr); }
+  .counter-card { padding: 1rem 0.3rem; border-radius: 12px; }
+  .counter-num { font-size: 1.7rem; }
+  .counter-label { font-size: 0.6rem; letter-spacing: 0.14em; }
+  .motivos-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: clamp(3rem, 19vw, 5rem); }
+  .letter::before { top: 0.3rem; left: 0.6rem; }
+  .letter::after { bottom: -0.5rem; right: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="hearts" id="hearts"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <p class="hero-name">Para <span class="accent" id="herName">Minha Dengosa</span></p>
+  <h1 class="hero-title">
+    <span class="line"><span class="num">1</span><span class="word">ano</span></span>
+    <span class="amp-sep">&</span>
+    <span class="line"><span class="num">6</span><span class="word">meses</span></span>
+  </h1>
+  <p class="hero-sub">de cada dia mais apaixonado por você. Meio ano de um ano inteiro. E que venham muitos mais pela frente.</p>
+  <div class="hero-date">
+    <span class="dot"></span>
+    Desde 07 de junho de 2025 · 16h22
+  </div>
+</section>
+
+<!-- CONTADOR -->
+<section class="section">
+  <div class="container">
+    <p class="section-label">Juntos há</p>
+    <h2 class="section-title">Cada segundo ao seu lado</h2>
+    <div class="divider"><span class="diamond"></span></div>
+
+    <div class="counter-grid">
+      <div class="counter-card"><div class="counter-num" id="c-years">0</div><div class="counter-label">Anos</div></div>
+      <div class="counter-card"><div class="counter-num" id="c-months">0</div><div class="counter-label">Meses</div></div>
+      <div class="counter-card"><div class="counter-num" id="c-days">0</div><div class="counter-label">Dias</div></div>
+      <div class="counter-card"><div class="counter-num" id="c-hours">00</div><div class="counter-label">Horas</div></div>
+      <div class="counter-card"><div class="counter-num" id="c-minutes">00</div><div class="counter-label">Minutos</div></div>
+      <div class="counter-card"><div class="counter-num" id="c-seconds">00</div><div class="counter-label">Segundos</div></div>
+    </div>
+
+    <p class="total-days">São, ao todo, <strong id="totalDays">0 dias</strong> de histórias, risadas, conversas e sonhos construídos a dois.</p>
+  </div>
+</section>
+
+<!-- MOTIVOS -->
+<section class="section">
+  <div class="container">
+    <p class="section-label">O porquê de tudo</p>
+    <h2 class="section-title">Motivos pelos quais amo você</h2>
+    <div class="divider"><span class="diamond"></span></div>
+
+    <div class="motivos-grid" id="motivosGrid"></div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section class="section">
+  <div class="container">
+    <p class="section-label">Uma carta pra você</p>
+    <h2 class="section-title">Do meu coração para o seu</h2>
+    <div class="divider"><span class="diamond"></span></div>
+
+    <div class="letter-wrap">
+      <div class="letter">
+        <div class="letter-text">
+          <p>Eu já te conhecia bem antes, mas foi às <em>16h22 de um 7 de junho</em>, há um ano e meio, que a gente decidiu dar esse passo. A partir daquele momento tudo passou a ter outro sentido, e nada mais ficou comum.</p>
+          <p>Cada dia ao seu lado é uma página nova de uma história que eu escolheria escrever mil vezes, exatamente igual. Obrigado por ser a pessoa que faz tudo valer a pena, meu riso favorito e meu futuro mais bonito.</p>
+          <p>Que este meio ano de um ano inteiro seja só o começo de tudo o que ainda vamos viver. <em>Eu te amo, hoje e em todos os próximos 7 de junho.</em></p>
+        </div>
+        <div class="letter-sign">Com todo o meu amor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="footer">
+  <div class="footer-heart">♥</div>
+  <p class="finale-pre">EU TE AMO</p>
+  <h2 class="finale-name">DEBORA VITÓRIA VEZETIV DE SOUZA</h2>
+  <p class="footer-date">07 · 06 · 2025 &nbsp;&rarr;&nbsp; 07 · 12 · 2026</p>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO -edite aqui pra personalizar
+   ============================================================ */
+const CONFIG = {
+  herName: "Minha Dengosa",                            // nome dela
+  startDate: new Date(2025, 5, 7, 16, 22, 0),  // 07/06/2025 às 16h22 (mês 5 = junho)
+};
+
+/* Aplica o nome */
+document.getElementById('herName').textContent = CONFIG.herName;
+document.title = "1 Ano & 6 Meses Para " + CONFIG.herName;
+
+/* ============================================================
+   MOTIVOS -cada motivo vira um card
+   ============================================================ */
+const motivos = [
+  { title: "Seu sorriso", text: "É a primeira coisa que procuro quando a gente se encontra. Ilumina qualquer dia cinzento e me faz esquecer de tudo o que pesa." },
+  { title: "Seu olhar", text: "Fala tudo aquilo que as palavras não conseguem. Em seus olhos eu encontro paz, conforto e um futuro inteiro sendo desenhado em silêncio." },
+  { title: "Sua voz", text: "Acalma as tempestades dentro de mim. Poderia passar horas ao telefone com você, ouvindo sobre qualquer assunto, sem jamais me cansar." },
+  { title: "Suas mensagens", text: "Um simples 'bom dia' seu tem o poder de mudar o meu dia inteiro. É assim, nos recados espalhados pela rotina, que você faz tudo parecer mais leve." },
+  { title: "Nossas conversas até tarde", text: "Sejam por mensagem ou ao telefone, são os meus momentos preferidos. Fico sempre sem vontade de desligar, e cada boa-noite soa como uma pequena perda até o dia seguinte." },
+  { title: "Como você me faz melhor", text: "Você desperta em mim a vontade de ser a melhor versão de mim. Ao seu lado, eu sou mais paciente, mais gentil, mais feliz." },
+  { title: "Seu carinho", text: "Tem o poder de desmontar qualquer dia difícil. Um abraço seu apaga a distância toda e me lembra de que é com você que eu quero estar." },
+  { title: "Seu jeito único de ser", text: "Não existe ninguém como você. Suas manias, seu riso, sua forma de ver o mundo. Cada detalhe me encanta e me prende um pouco mais." },
+  { title: "A saudade boa", text: "É a prova de que vale a pena esperar por cada encontro. A saudade só faz o reencontro ser ainda mais especial, e me lembra todos os dias do quanto você importa." }
+];
+
+const grid = document.getElementById('motivosGrid');
+motivos.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'motivo-card';
+  card.innerHTML =
+    '<div class="motivo-num">' + String(i + 1).padStart(2, '0') + '</div>' +
+    '<h3 class="motivo-title">' + m.title + '</h3>' +
+    '<p class="motivo-text">' + m.text + '</p>';
+  grid.appendChild(card);
+});
+
+/* ============================================================
+   CONTADOR AO VIVO -diferença precisa entre duas datas
+   ============================================================ */
+function calcDiff(start, now) {
+  let years   = now.getFullYear() - start.getFullYear();
+  let months  = now.getMonth()    - start.getMonth();
+  let days    = now.getDate()     - start.getDate();
+  let hours   = now.getHours()    - start.getHours();
+  let minutes = now.getMinutes()  - start.getMinutes();
+  let seconds = now.getSeconds()  - start.getSeconds();
+
+  if (seconds < 0) { seconds += 60; minutes--; }
+  if (minutes < 0) { minutes += 60; hours--; }
+  if (hours   < 0) { hours   += 24; days--; }
+  if (days    < 0) {
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+    months--;
+  }
+  if (months < 0) { months += 12; years--; }
+
+  const totalDays = Math.floor((now - start) / 86400000);
+  return { years, months, days, hours, minutes, seconds, totalDays };
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function updateCounter() {
+  const d = calcDiff(CONFIG.startDate, new Date());
+  document.getElementById('c-years').textContent   = d.years;
+  document.getElementById('c-months').textContent  = d.months;
+  document.getElementById('c-days').textContent    = d.days;
+  document.getElementById('c-hours').textContent   = pad(d.hours);
+  document.getElementById('c-minutes').textContent = pad(d.minutes);
+  document.getElementById('c-seconds').textContent = pad(d.seconds);
+  document.getElementById('totalDays').textContent = d.totalDays.toLocaleString('pt-BR') + ' dias';
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* ============================================================
+   CAMPO DE ESTRELAS -twinkling gold no canvas
+   ============================================================ */
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  initStars();
+}
+function initStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 9000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.2 + 0.2,
+      o: Math.random() * 0.6 + 0.2,
+      tw: Math.random() * 0.02 + 0.005,
+      dir: Math.random() < 0.5 ? 1 : -1
+    });
+  }
+}
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < stars.length; i++) {
+    const s = stars[i];
+    s.o += s.tw * s.dir;
+    if (s.o > 0.9 || s.o < 0.1) s.dir *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 179, 209, ' + s.o + ')';
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+drawStars();
+
+/* ============================================================
+   CORAÇÕES FLUTUANTES
+   ============================================================ */
+const heartsContainer = document.getElementById('hearts');
+const heartChars = ['\u2665', '\u2661', '\u2726'];
+function spawnHeart() {
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+  h.style.left = Math.random() * 100 + '%';
+  h.style.fontSize = (Math.random() * 12 + 10) + 'px';
+  const dur = Math.random() * 8 + 10;
+  h.style.animationDuration = dur + 's';
+  heartsContainer.appendChild(h);
+  setTimeout(function () { h.remove(); }, dur * 1000);
+}
+setInterval(spawnHeart, 1800);
+for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 400);
+
+/* ============================================================
+   REVELAR AO ROLAR
+   ============================================================ */
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e, i) {
+    if (e.isIntersecting) {
+      setTimeout(function () { e.target.classList.add('visible'); }, i * 90);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.motivo-card').forEach(function (c) { observer.observe(c); });
+</script>
+</body>
+</html>
